@@ -1,6 +1,5 @@
 const CACHE_PREFIX = "outofoffice-";
-const CACHE_NAME = `${CACHE_PREFIX}V17.1`;
-
+const CACHE_NAME = `${CACHE_PREFIX}v17.2`;
 
 const APP_FILES = [
     "./",
@@ -80,3 +79,11 @@ self.addEventListener("fetch", event => {
             .catch(() => caches.match(event.request)));
     }
 );
+
+self.addEventListener("message", (event) => {
+    if (event.data?.type === "GET_VERSION") {
+        event.ports[0]?.postMessage(
+            CACHE_NAME.slice(CACHE_PREFIX.length)
+        );
+    }
+});

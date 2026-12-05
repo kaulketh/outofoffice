@@ -36,3 +36,28 @@ export async function registerServiceWorker() {
         console.error("Service Worker Fehler:", error);
     }
 }
+
+async function showAppVersion() {
+    if (!("serviceWorker" in navigator)) return;
+
+    const registration = await navigator.serviceWorker.ready;
+    const channel = new MessageChannel();
+
+    channel.port1.onmessage = (event) => {
+        document.getElementById("app-version").textContent = event.data;
+        channel.port1.close();
+    };
+
+    const worker = navigator.serviceWorker.controller || registration.active;
+
+    worker?.postMessage(
+        {type: "GET_VERSION"},
+        [channel.port2]
+    );
+}
+
+showAppVersion();
+
+navigator.serviceWorker?.addEventListener(
+    "controllerchange", showAppVersion
+);

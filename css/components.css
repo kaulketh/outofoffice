@@ -1,3 +1,11 @@
+.app-version {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 0.7rem;
+    opacity: 0.45;
+    user-select: none;
+}
+
 .connection-row {
     display: flex;
     align-items: center;
